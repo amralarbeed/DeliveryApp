@@ -9,6 +9,7 @@ class Splash extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(SplashController());
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: Scaffold(
         backgroundColor: const Color(0xFFE7BC91),
         body: Center(

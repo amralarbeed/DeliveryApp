@@ -1,5 +1,5 @@
+import 'package:delivery_app/view/screens/fashion_store.dart';
 import 'package:flutter/material.dart';
-import 'package:delivery_app/view/screens/store_details.dart';
 import 'package:delivery_app/constants.dart';
 
 class Stores extends StatelessWidget {
@@ -56,7 +56,7 @@ class _RecentSingleStoreState extends State<RecentSingleStore> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => StoreDetails(
+            builder: (context) => FashionStore(
               name: widget.store_name,
             ),
           ),

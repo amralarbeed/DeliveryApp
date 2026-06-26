@@ -1,3 +1,4 @@
+import 'package:delivery_app/view/widgets/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:delivery_app/view/widgets/stores/stores.dart';
 import 'package:delivery_app/constants.dart';
@@ -31,7 +32,39 @@ class _HomePageState extends State<HomePage> {
         centerTitle: true,
         backgroundColor: AppBarColor,
       ),
-      drawer: const Drawer(),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(
+                color: AppBarColor,
+              ),
+              child: Text(
+                'setting',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.person),
+              title: const Text('Profile'),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const Profile()),
+                );
+              },
+            ),
+            const ListTile(
+              leading: Icon(Icons.logout),
+              title: Text('Logout'),
+            ),
+          ],
+        ),
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(8.0),
